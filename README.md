@@ -1,44 +1,32 @@
-<div align="center">
+# Portfólio — Gabriel Dias Rodrigues
 
-# Gabriel Dias Rodrigues
+Portfólio pessoal desenvolvido com **HTML, CSS, JavaScript e Bootstrap**, com foco em apresentar meu perfil profissional, tecnologias, projetos e experiência.
 
-**Portfólio profissional · Desenvolvimento web, sistemas, automação e IA**
+**[Acessar o portfólio](https://gabrieldiasrdg.github.io/portfolio/)**
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap_5-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+## Sobre
 
-[**Acessar portfólio**](https://gabrieldiasrdg.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/gabriel-dias-rodrigues-06372a351/) · [E-mail](mailto:gabrieldiasrodrigues04@gmail.com)
+O site reúne apresentação pessoal, conhecimentos técnicos, projetos, experiência no Tribunal de Contas da União e informações de contato. Foi desenvolvido para a disciplina de Web 1 e organizado para uso como portfólio profissional.
 
-</div>
+A interface utiliza tema escuro, layout responsivo e navegação em uma única página.
 
-## Sobre o projeto
+## Tecnologias utilizadas
 
-Portfólio pessoal desenvolvido com HTML, CSS, JavaScript e Bootstrap para apresentar perfil profissional, tecnologias, projetos, experiência e contatos. O layout utiliza tema escuro, identidade própria e adaptação para diferentes tamanhos de tela.
+| Tecnologia | Aplicação no projeto |
+| --- | --- |
+| HTML | Estrutura semântica e formulário |
+| CSS | Identidade visual e componentes personalizados |
+| JavaScript | Menu, navegação, validação e envio do formulário |
+| Bootstrap 5.3.3 | Grid responsivo e estrutura da navegação |
+| FormSubmit | Encaminhamento das mensagens do formulário por e-mail |
 
 ## Funcionalidades
 
-- Navegação entre seções, com destaque da seção ativa.
-- Menu responsivo com suporte ao teclado.
-- Apresentação das tecnologias e do projeto do portfólio.
-- Formulário com nome, e-mail, telefone opcional e descrição do projeto.
-- Envio de mensagens por formulário, sem abrir o aplicativo de e-mail.
-- Estados de carregamento, confirmação e erro no envio.
-- Links profissionais e botão para copiar o endereço de e-mail.
-- Respeito à preferência de redução de movimento.
-
-## Tecnologias
-
-| Tecnologia | Uso |
-| --- | --- |
-| HTML5 | Estrutura semântica, conteúdo e formulário |
-| CSS3 | Identidade visual, componentes e ajustes responsivos |
-| JavaScript | Navegação, validação, área de transferência e envio assíncrono |
-| Bootstrap 5.3.3 | Grade responsiva e estrutura da navegação |
-| FormSubmit | Serviço externo de recebimento e encaminhamento dos formulários |
-
-O Bootstrap está incluído localmente. O envio do formulário e os links externos precisam de internet.
+- Layout adaptado para computador e celular.
+- Navegação entre seções com indicação da seção ativa.
+- Apresentação de tecnologias, projetos, experiência e formação.
+- Formulário com validação, envio pela página e feedback de carregamento, sucesso ou erro.
+- Links profissionais, cópia do e-mail e suporte à navegação por teclado.
 
 ## Executar localmente
 
@@ -49,69 +37,51 @@ git clone https://github.com/gabrieldiasrdg/portfolio.git
 cd portfolio
 ```
 
-Use um servidor HTTP local. Com Python instalado:
+Inicie um servidor local. Com Python instalado:
 
 ```bash
 python -m http.server 8000
 ```
 
-Abra [http://localhost:8000](http://localhost:8000). Também é possível usar o Live Server do VS Code.
+Abra **[localhost:8000](http://localhost:8000)**. Outra opção é usar o Live Server do VS Code.
 
-Não há dependências de Node.js nem etapa de build. Abrir o HTML diretamente permite visualizar a página, mas o formulário deve ser testado por HTTP ou HTTPS.
+O site não exige instalação de pacotes nem etapa de build. O Bootstrap está incluído no projeto; o formulário e os links externos precisam de internet.
 
-## Estrutura
+## Organização dos arquivos
 
 ```text
 portfolio/
-├── assets/
-│   ├── favicon.svg
-│   └── vendor/
-│       ├── bootstrap.min.css
-│       └── LICENSE-Bootstrap.txt
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── tests/
-│   └── contact-form.test.cjs
-├── .gitattributes
-├── .gitignore
-├── .nojekyll
-├── index.html
+├── assets/      # Ícone e arquivos do Bootstrap
+├── css/         # Estilos personalizados
+├── js/          # Comportamento da página
+├── tests/       # Testes do formulário
+├── index.html   # Estrutura e conteúdo
 └── README.md
 ```
 
-## Formulário de contato
+<details>
+<summary><strong>Configuração do formulário e testes</strong></summary>
 
-O formulário envia uma requisição POST ao [FormSubmit](https://formsubmit.co/) e apresenta a resposta na própria página. O e-mail do visitante é utilizado como endereço de resposta pelo serviço.
+### Formulário
 
-**Ativação inicial:** no primeiro envio, o FormSubmit pode solicitar a confirmação do endereço destinatário. Abra o e-mail recebido em `gabrieldiasrodrigues04@gmail.com` e confirme o formulário. Confira também a pasta de spam. O código publicado não substitui essa verificação de propriedade do endereço.
+O envio utiliza o [FormSubmit](https://formsubmit.co/), sem abrir o aplicativo de e-mail do visitante. O serviço exige a confirmação inicial do endereço destinatário para encaminhar as mensagens.
 
-Para mudar o destinatário, altere o atributo `action` do formulário em `index.html`; o JavaScript utiliza esse endereço para montar o endpoint AJAX. O novo endereço também precisa de ativação. Atualize os links públicos de contato caso necessário.
+Para alterar o destinatário, edite o atributo `action` do formulário `#contact-form` em `index.html` e ative o novo endereço no serviço. Atualize também os contatos públicos do site, se necessário.
 
-O site não mantém um banco de dados próprio. O processamento e o encaminhamento das mensagens dependem do serviço externo. Erros de rede mantêm os campos preenchidos para permitir uma nova tentativa; o botão é bloqueado durante o envio.
+O JavaScript informa o andamento do envio e mantém os campos preenchidos quando não consegue confirmar a operação. O processamento das mensagens depende do serviço externo.
 
-## Validação
+### Testes
 
-Com Node.js instalado, execute os testes do formulário:
+Com Node.js instalado:
 
 ```bash
 node --check js/script.js
 node --test tests/contact-form.test.cjs
 ```
 
-Os testes usam respostas simuladas para verificar sucesso, erro de rede, preservação dos dados, validação, antispam e bloqueio de envios duplicados. Eles não enviam e-mails reais.
+Os testes simulam as respostas do serviço para verificar validação, sucesso, falhas de rede, preservação dos dados e bloqueio de envios duplicados. Não enviam e-mails reais nem confirmam a entrega na caixa de entrada.
 
-## Personalização
-
-- **Conteúdo e projetos:** `index.html`.
-- **Cores e aparência:** variáveis no início de `css/style.css`.
-- **Contatos e comportamento:** `js/script.js`.
-- **Destinatário do formulário:** atributo `action` de `#contact-form`.
-
-## Publicação
-
-Site estático compatível com GitHub Pages. A publicação utiliza a raiz da branch `main`; `.nojekyll` evita o processamento por Jekyll.
+</details>
 
 ## Autor
 
@@ -119,6 +89,6 @@ Site estático compatível com GitHub Pages. A publicação utiliza a raiz da br
 
 [GitHub](https://github.com/gabrieldiasrdg) · [LinkedIn](https://www.linkedin.com/in/gabriel-dias-rodrigues-06372a351/) · [Instagram](https://www.instagram.com/gabrieldias_dev/)
 
-## Dependências e licenças
+---
 
-Bootstrap 5.3.3 é distribuído sob a licença MIT, preservada em `assets/vendor/LICENSE-Bootstrap.txt`. O código autoral deste projeto não recebeu uma licença de redistribuição adicional.
+O projeto utiliza Bootstrap sob licença MIT. O aviso original está em [assets/vendor/LICENSE-Bootstrap.txt](assets/vendor/LICENSE-Bootstrap.txt).
